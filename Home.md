@@ -173,9 +173,6 @@ app.controller('myCtrl', function($scope) {
 </html>
 ```
 
-<br>
-<br>
-<br>
 
 ## Scope
 
