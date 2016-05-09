@@ -139,7 +139,7 @@ app.controller('myCtrl', function($scope) {
 </html>
 ```
 
-### Controller
+### 5. Controller
 
 Controller của AngularJS dùng để quản lý ứng dụng của AngularJS. <br>
 Controller của AngularJS thường là những đối tượng Javascript và được tạo bởi một tiêu chuẩn của JavaScript.
@@ -172,6 +172,10 @@ app.controller('myCtrl', function($scope) {
 </body>
 </html>
 ```
+
+<br>
+<br>
+<br>
 
 ## Scope
 
