@@ -26,9 +26,9 @@ Bộ thư viện của Angular :
 
 ###1. Biểu thức
 
-Biểu thức của Angular được viết trong dấu ngoặc kép : {{ **biểu thức** }}
+Biểu thức của Angular được viết trong dấu ngoặc kép : <code>{{ **biểu thức** }}</code>
 
-Hoặc cũng có thể được viết trong directive : {{ ng-bind=**biểu thức** }} Angular sẽ giải quyết những tham số đó và trả về tại nơi mà tham số đó được viết.
+Hoặc cũng có thể được viết trong directive : <code>ng-bind=**"biểu thức"**</code> Angular sẽ giải quyết những tham số đó và trả về tại nơi mà tham số đó được viết.
 
 ```javascript 
 <!DOCTYPE html>
@@ -59,4 +59,121 @@ var app = angular.module("myApp", []);
 
 </script>
 ```
+
+###3. Directives
+
+Directives là thành phần mở rộng của HTML đã được Angular định nghĩa thêm có tiền tố là <code>**ng**</code>. <br>
+ Và Angular cũng cho phép người dùng tự định nghĩa directive mà họ tạo.
+
+<code>**ng-app**</code> directive dùng để khởi tạo ứng dụng AngularJS <br>
+<code>**ng-init**</code> directive dùng để khỏi tạo dữ liệu ứng dụng <br>
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="" ng-init="firstName='John'">
+
+<p>Input something in the input box:</p>
+<p>Name: <input type="text" ng-model="firstName"></p>
+<p>You wrote: {{ firstName }}</p>
+
+</div>
+
+</body>
+</html>
+
+```
+
+### 4. Model
+<code>**ng-model**</code> directive dùng để liên kết với các thẻ của HTML (input, select, textarea) để lấy dữ liệu và cũng có thể hiển thị dữ liệu từ ứng dụng <br>
+
+```javascript 
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+Name: <input ng-model="name">
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.name = "John Doe";
+});
+</script>
+
+<p>Use the ng-model directive to bind the value of the input field to a property made in the controller.</p>
+
+</body>
+</html>
+
+```
+**Two-Way Binding**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.firstname = "John";
+    $scope.lastname = "Doe";    
+});
+</script>
+<div ng-app="myApp" ng-controller="myCtrl">
+    <input ng-model="firstname">
+    <p ng-bind="lastname"></p>
+</div>
+</div>
+
+</body>
+</html>
+```
+
+### Controller
+
+Controller của AngularJS dùng để quản lý ứng dụng của AngularJS. <br>
+Controller của AngularJS thường là những đối tượng Javascript và được tạo bởi một tiêu chuẩn của JavaScript.
+
+<code>**ng-controller**</code> định nghĩa controller của ứng dụng.
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+First Name: <input type="text" ng-model="firstName"><br>
+Last Name: <input type="text" ng-model="lastName"><br>
+<br>
+Full Name: {{firstName + " " + lastName}}
+
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.firstName = "John";
+    $scope.lastName = "Doe";
+});
+</script>
+
+</body>
+</html>
+```
+
+## Scope
+
+
 
