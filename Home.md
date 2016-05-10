@@ -357,6 +357,8 @@ app.controller('myCtrl', function($scope, $interval) {
 $http là một dịch vụ của AngularJS đọc dữ liệu từ server <br>
 $http sẽ gửi một yêu cầu đến server và trả về một phản hồi.
 
+#Phương thức GET
+
 ```javascript
 <!DOCTYPE html>
 <html>
@@ -399,3 +401,106 @@ Một số phương thức của http : <br>
 * $http.jsonp(url, [config])
 
 Chú ý rằng, phương thức <code>$http.post()</code>, <code>$http.put()</code> và <code>$http.patch()</code> có tham số data chứa dữ liệu được gửi đến server. Các phương thức còn lại không thể có tham số <code>data</code>
+
+#Phương thức POST
+
+-- file .html
+
+```javascript
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular.min.js"></script>
+	<script type="text/javascript">
+		var app = angular.module("app", []);
+		app.controller("PostController", function($scope, $http){
+			$scope.SendData = function(){
+				/*
+				data = {
+						firstName: $scope.firstName,
+						lastName: $scope.lastName
+					};
+				
+				$http.post("data.php",data).then(function(data){
+					$scope.name = data.data.fullname;
+				});*/
+				$http({
+					url: "data.php",
+					method: "POST",
+					data: {firstName: $scope.firstName,
+						lastName: $scope.lastName}
+				}).then(function(data){
+					$scope.name = data.data.fullname;
+				});
+			};
+		});
+
+	</script>
+</head>
+<body>
+<div ng-app="app" ng-controller="PostController">
+    <p>First Name: <input type="text" name="firstName" ng-model="firstName" required /></p>
+    <p>Last Name: <input type="text" name="lastName" ng-model="lastName" required /></p>
+    <button ng-click="SendData()">Submit</button>
+    <hr />
+    {{ name }}
+</div>
+
+</body>
+</html>
+
+```
+
+-- file .php
+
+```javascript
+<?php 
+$fileData = file_get_contents("php://input");
+$objFileData = json_decode($fileData);
+
+$firstName = $objFileData -> firstName;
+$lastName = $objFileData -> lastName;
+
+$data = [
+	"fullname" => $firstName ." ". $lastName
+];
+echo json_encode($data);
+?>
+```
+
+##Table
+
+Hiển thị bảng với AngularJS
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="customersCtrl"> 
+
+<table>
+  <tr ng-repeat="x in names">
+    <td>{{ x.Name }}</td>
+    <td>{{ x.Country }}</td>
+  </tr>
+</table>
+
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('customersCtrl', function($scope, $http) {
+    $http.get("http://www.w3schools.com/angular/customers.php")
+    .then(function (response) {$scope.names = response.data.records;});
+});
+</script>
+
+</body>
+</html>
+
+```
+
+
