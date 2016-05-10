@@ -287,7 +287,7 @@ angular.module('myApp', []).controller('namesCtrl', function($scope) {
 ``` 
 
 ##Services
-AngularJS hỗ trợ người tự định nghĩa service của mình hoặc sử dụng những services đã được tích hợp sẵn.<br>
+AngularJS hỗ trợ người dùng tự định nghĩa service của mình hoặc sử dụng những services đã được tích hợp sẵn.<br>
 Trong Angular, Service là một hàm, hoặc là một đối tượng và có thể sử dụng cho ứng dụng của AngularJS.<br>
 Có khoảng 30 service được tích hợp trong AngularJS. Một trong số đó là <code>**$location**</code>.
 
@@ -357,7 +357,7 @@ app.controller('myCtrl', function($scope, $interval) {
 $http là một dịch vụ của AngularJS đọc dữ liệu từ server <br>
 $http sẽ gửi một yêu cầu đến server và trả về một phản hồi.
 
-#Phương thức GET
+###Phương thức GET
 
 ```javascript
 <!DOCTYPE html>
@@ -402,7 +402,7 @@ Một số phương thức của http : <br>
 
 Chú ý rằng, phương thức <code>$http.post()</code>, <code>$http.put()</code> và <code>$http.patch()</code> có tham số data chứa dữ liệu được gửi đến server. Các phương thức còn lại không thể có tham số <code>data</code>
 
-#Phương thức POST
+###Phương thức POST
 
 -- file .html
 
@@ -469,9 +469,9 @@ echo json_encode($data);
 ?>
 ```
 
-##Table
+##Table, SQL, Select, DOM
 
-Hiển thị bảng với AngularJS
+**Hiển thị bảng với AngularJS và SQL**
 
 ```javascript
 <!DOCTYPE html>
@@ -503,4 +503,284 @@ app.controller('customersCtrl', function($scope, $http) {
 
 ```
 
+**Select trong AngularJS**
 
+Để sử dụng thuộc tính mở trong trong thẻ select của AngularJS, phải sử dụng <code>**ng-options**</code> và <code>**ng-model**</code> kèm theo
+
+```
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+<select ng-model="selectedName" ng-options="a for a in names">
+</select>
+
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.names = ["Emil", "Tobias", "Linus"];
+});
+</script>
+
+<p>This example shows how to fill a dropdown list using the ng-options directive.</p>
+
+</body>
+</html>
+```
+
+**Angular HTML DOM**
+
+<code>**ng-disabled**</code> liên kết đến thuộc tính disabled của phần tử HTML 
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="" ng-init="mySwitch=true">
+<p>
+<button ng-disabled="mySwitch" disabled>Click Me!</button>
+</p>
+<p>
+<input type="checkbox" ng-model="mySwitch"/>Button
+</p>
+<p>
+{{ mySwitch }}
+</p>
+</div> 
+
+</body>
+</html>
+
+```
+
+### Event trong AngularJS
+
+Bạn có thể bỏ các sự kiện của AngularJS vào các phần tử của HTML để Angular lắng nghe những sự kiện đó và có thể sử dụng một hay nhiều directives :
+
+* <code>**ng-blur**</code><br>
+* <code>**ng-change**</code><br>
+* <code>**ng-click**</code><br>
+* <code>**ng-copy**</code><br>
+* <code>**ng-cut**</code><br>
+* <code>**ng-dblclick**</code><br>
+* <code>**ng-focus**</code><br>
+* <code>**ng-keydown**</code><br>
+* <code>**ng-keypress**</code><br>
+* <code>**ng-keyup**</code><br>
+* <code>**ng-mousedown**</code><br>
+* <code>**ng-mouseenter**</code><br>
+* <code>**ng-mouseleave**</code><br>
+* <code>**ng-mousemove**</code><br>
+* <code>**ng-mouseover**</code><br>
+* <code>**ng-mouseup**</code><br>
+* <code>**ng-paste**</code><br>
+
+**Mouse Events**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+<h1 ng-mousemove="count = count + 1">Mouse Over Me!</h1>
+
+<h2>{{ count }}</h2>
+
+</div>
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.count = 0;
+});
+</script> 
+
+</body>
+</html>
+
+```
+
+### Validation trong AngularJS
+
+Sử dụng thuộc tính required trong HTML để kiểm gia thẻ input bằng AngularJS
+
+```
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>  
+<body ng-app="">
+
+<p>Try writing in the input field:</p>
+
+<form name="myForm">
+<input name="test" ng-model="myInput" required>
+</form>
+
+<p>The input's valid state is:</p>
+<h1>{{myForm.test.$valid}}</h1>
+
+</body>
+</html>
+```
+
+Sử dụng <code>**type='email'**</code> để kiểm tính hợp lệ của email nhập vào
+
+```
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>  
+<body ng-app="">
+
+<p>Try writing an E-mail address in the input field:</p>
+
+<form name="myForm">
+<input type="email" name="test001" ng-model="myInput">
+</form>
+
+<p>The input's valid state is:</p>
+<h1>{{myForm.test001.$valid}}</h1>
+<p>Note that the state of the input field is "true" before you start writing in it, even if it does not contain an e-mail address.</p>
+
+</body>
+</html>
+```
+
+Trường **input** có một số trạng thái để kiểm tra :
+* <code>**$untouched**</code><br>
+* <code>**$touched**</code><br>
+* <code>**$pristine**</code><br>
+* <code>**$dirty**</code><br>
+* <code>**$invalid**</code><br>
+* <code>**$valid**</code><br>
+
+### API trong AngularJS
+
+Những API toàn cục trong AngularJS là những hàm toàn cục trong JavaScript và có những nhiệm vụ chung :
+* So sánh các đối tượng 
+* Lặp lại các đối tượng
+* Chuyển đổi dữ liệu
+Những API phổ biến :
+
+<code>**angular.lowercase()**</code> : chuyển đổi chuỗi thành chữ thường <br>
+<code>**angular.uppercase()**</code> : chuyển đổi chuỗi thành chữ hoa <br>
+<code>**angular.isString()**</code> : trả về **true** nếu là chuỗi <br>
+<code>**angular.isNumber()**</code> : trả về **true** nếu là số <br>
+
+**Trả về true nếu là số**
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+<p>{{ x1 }}</p>
+<p>{{ x2 }}</p>
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.x1 = "JOHN";
+    $scope.x2 = angular.isNumber($scope.x1);
+});
+</script>
+
+</body>
+</html>
+
+```
+
+### Include trong AngularJS
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body ng-app="">
+
+<div ng-include="'myFile.htm'"></div>
+
+</body>
+</html>
+```
+
+<code>**ng-include**</code> không chứa domain. Nếu muốn include luôn cả domain :
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body ng-app="myApp">
+
+<div ng-include="'http://www.refsnesdata.no/angular_include.asp'"></div>
+
+<script>
+var app = angular.module('myApp', [])
+
+app.config(function($sceDelegateProvider) {
+  $sceDelegateProvider.resourceUrlWhitelist([
+    'http://www.refsnesdata.no/**'
+  ]);
+});
+
+</script>
+
+</body>
+</html>
+
+```
+
+
+### Animation trong AngularJS
+
+Để có thể dùng được animation trong AngularJS phải cần có thêm 1 thư viện khác <br>
+
+[http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular-animate.js](http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular-animate.js) <br>
+
+và <code>**ngAnimate**</code>
+
+
+
+```javascript
+<!DOCTYPE html>
+<html>
+<style>
+div {
+  transition: all linear 0.5s;
+  background-color: lightblue;
+  height: 100px;
+}
+
+.ng-hide {
+  height: 0;
+}
+
+</style>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular-animate.js"></script>
+
+<body ng-app="myApp">
+
+<h1>Hide the DIV: <input type="checkbox" ng-model="myCheck"></h1>
+
+<div ng-hide="myCheck"></div>
+
+<script>
+var app = angular.module('myApp', ['ngAnimate']);
+</script>
+
+</body>
+</html>
+```
+
+Tài liệu tham khảo dựa trên [Tutorial AngularJS](http://www.w3schools.com/angular/default.asp) .
