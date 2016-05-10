@@ -215,7 +215,7 @@ AngularJS cung cấp bộ lọc để chuyển đổi dữ liệu :
 <code>**orderBy**</code> Sắp xếp một mảng bằng một biểu thức <br>
 <code>**uppercase**</code> Định dạng chuỗi sang chữ hoa <br>
 
-**Ex**: **Uppercase**
+**Ex: Uppercase**
 
 ```javascript
 <!DOCTYPE html>
@@ -241,7 +241,7 @@ angular.module('myApp', []).controller('personCtrl', function($scope) {
 ```
 
 
-Ex: **Filter**
+**Ex: Filter**
 
 ```javascript
 <!DOCTYPE html>
@@ -284,6 +284,70 @@ angular.module('myApp', []).controller('namesCtrl', function($scope) {
 
 </body>
 </html>
-
 ``` 
 
+##Services
+AngularJS hỗ trợ người tự định nghĩa service của mình hoặc sử dụng những services đã được tích hợp sẵn.<br>
+Trong Angular, Service là một hàm, hoặc là một đối tượng và có thể sử dụng cho ứng dụng của AngularJS.<br>
+Có khoảng 30 service được tích hợp trong AngularJS. Một trong số đó là <code>**$location**</code>.
+
+**Ex: $location service**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+<p>The url of this page is:</p>
+<h3>{{myUrl}}</h3>
+</div>
+
+<p>This example uses the built-in $location service to get the absolute url of the page.</p>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope, $location) {
+    $scope.myUrl = $location.absUrl();
+});
+</script>
+
+</body>
+</html>
+
+```
+<code>$interval </code> cũng là một service của AngularJS và nó là một phiên bản của hàm <code>window.setInterval</code><br>
+
+**Ex: $interval service**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl"> 
+
+<p>The time is:</p>
+
+<h1>{{theTime}}</h1>
+
+</div>
+
+<p>The $interval service runs a function every specified millisecond.</p>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope, $interval) {
+  $scope.theTime = new Date().toLocaleTimeString();
+  $interval(function () {
+      $scope.theTime = new Date().toLocaleTimeString();
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
+
+```
