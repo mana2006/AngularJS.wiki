@@ -351,3 +351,51 @@ app.controller('myCtrl', function($scope, $interval) {
 </html>
 
 ```
+
+
+##HTTP
+$http là một dịch vụ của AngularJS đọc dữ liệu từ server <br>
+$http sẽ gửi một yêu cầu đến server và trả về một phản hồi.
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl"> 
+
+API from SoundCloud <br>
+
+<b>Version :</b> <span>{{soundcloud.version}}</span><br>
+<b>Version :</b> <span>{{soundcloud_version}}</span><br>
+
+</div>
+
+<p>The $http service requests a page on the server, and the response is set as the value of the "myWelcome" variable.</p>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope, $http) {
+  $http.get("http://soundcloud.com/oembed?url=http%3A//soundcloud.com/forss/flickermood&format=json")
+  .then(function(success) {
+      $scope.soundcloud= success.data;
+      $scope.soundcloud_version = success.data.version;
+  });
+});
+</script>
+
+</body>
+</html>
+```
+
+Một số phương thức của http : <br>
+* $http.get(url, [config])
+* $http.delete(url, [config])
+* $http.head(url, [config])
+* $http.patch(url, data, [config])
+* $http.post(url, data, [config])
+* $http.put(url, data, [config])
+* $http.jsonp(url, [config])
+
+Chú ý rằng, phương thức <code>$http.post()</code>, <code>$http.put()</code> và <code>$http.patch()</code> có tham số data chứa dữ liệu được gửi đến server. Các phương thức còn lại không thể có tham số <code>data</code>
