@@ -176,5 +176,114 @@ app.controller('myCtrl', function($scope) {
 
 ## Scope
 
+Scope là sự kết buộc giữa HTML(View) và JavaScript(Controller). Là một đối tượng với những phương thức và thuộc tính có sẵn , Scope có thể được dùng cho cả View và Controller
 
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+<h1>{{carname}}</h1>
+
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.carname = "Volvo";
+});
+</script>
+</body>
+</html>
+```
+
+##Filters
+
+AngularJS cung cấp bộ lọc để chuyển đổi dữ liệu :
+
+<code>**currency**</code> Định dạng số qua dạng tiền tệ <br>
+<code>**date**</code> Định dạng ngày thành một ngày cụ thể <br>
+<code>**filter**</code> Tìm kiếm theo từng phần tử trong mảng <br>
+<code>**json**</code> Định dạng một đối tượng vào một chuỗi JSON <br>
+<code>**limitTo**</code> Giới hạn chuỗi/mảng vào một số quy định của các ký tự/ phần tử <br>
+<code>**lowercase**</code> Định dạng chuỗi sang chữ thường <br>
+<code>**number**</code> Định dạng số sang chuỗi <br>
+<code>**orderBy**</code> Sắp xếp một mảng bằng một biểu thức <br>
+<code>**uppercase**</code> Định dạng chuỗi sang chữ hoa <br>
+
+**Ex**: **Uppercase**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="personCtrl">
+
+<p>The name is {{ lastName | uppercase }}</p>
+
+</div>
+
+<script>
+angular.module('myApp', []).controller('personCtrl', function($scope) {
+    $scope.firstName = "John",
+    $scope.lastName = "Doe"
+});
+</script>
+
+</body>
+</html>
+```
+
+
+Ex: **Filter**
+
+```javascript
+<!DOCTYPE html>
+<html>
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="namesCtrl">
+
+<p>Type a letter in the input field:</p>
+
+<p><input type="text" ng-model="test"></p>
+
+<ul>
+  <li ng-repeat="x in names | filter:test">
+    {{ x }}
+  </li>
+</ul>
+
+</div>
+
+<script>
+angular.module('myApp', []).controller('namesCtrl', function($scope) {
+    $scope.names = [
+        'Jani',
+        'Carl',
+        'Margareth',
+        'Hege',
+        'Joe',
+        'Gustav',
+        'Birgit',
+        'Mary',
+        'Kai'
+    ];
+});
+</script>
+
+<p>The list will only consists of names matching the filter.</p>
+
+
+</body>
+</html>
+
+``` 
 
